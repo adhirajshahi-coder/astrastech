@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { ArrowUpRight, Menu, X } from "lucide-react";
@@ -22,11 +23,15 @@ export function Navbar() {
         {/* Brand + Live Availability */}
         <Link
           href="/"
-          className="group flex items-center gap-3 text-sm font-semibold tracking-tight text-[var(--text-primary)]"
+          className="group flex items-center gap-2.5 text-sm font-semibold tracking-tight text-[var(--text-primary)]"
         >
-          <span className="flex h-7 w-7 items-center justify-center rounded-full bg-[var(--bg-contrast)] font-mono text-xs font-bold text-white transition-transform group-hover:scale-105">
-            A
-          </span>
+          <Image
+            src="/logo.png"
+            alt={`${BRAND_INFO.name} logo`}
+            width={34}
+            height={34}
+            className="h-8 w-8 rounded-md border border-[var(--border-hairline)] object-contain transition-transform group-hover:scale-105"
+          />
           <span>{BRAND_INFO.name}</span>
           <span className="hidden items-center gap-1.5 rounded-full border border-[var(--border-hairline)] bg-[var(--bg-surface)] px-2.5 py-0.5 font-mono text-[11px] font-normal text-[var(--text-muted)] sm:inline-flex">
             <span className="h-1.5 w-1.5 rounded-full bg-emerald-500 animate-pulse" />

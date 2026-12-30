@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { Check, Copy, ArrowUpRight } from "lucide-react";
 import { useState } from "react";
@@ -23,10 +24,16 @@ export function Footer() {
       <div className="mx-auto max-w-6xl px-4 py-16 sm:px-6 lg:px-8">
         <div className="grid gap-12 border-b border-white/15 pb-12 md:grid-cols-2 lg:grid-cols-4">
           <div className="lg:col-span-2">
-            <div className="flex items-center gap-2.5">
-              <span className="flex h-7 w-7 items-center justify-center rounded-full bg-white font-mono text-xs font-bold text-black">
-                A
-              </span>
+            <div className="flex items-center gap-3">
+              <div className="overflow-hidden rounded-lg bg-white p-0.5">
+                <Image
+                  src="/logo.png"
+                  alt={`${BRAND_INFO.name} logo`}
+                  width={32}
+                  height={32}
+                  className="h-8 w-8 object-contain"
+                />
+              </div>
               <span className="text-base font-semibold tracking-tight">
                 {BRAND_INFO.name}
               </span>
